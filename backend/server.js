@@ -12,9 +12,9 @@ if (process.env.NODE_ENV !== 'production') {
   require('dotenv').config();
 } else {
   // In production, environment variables should be set by the platform (Render)
-  console.log('🔧 Running in production mode. Environment variables should be set by platform.');
-  console.log('🔑 MONGODB_URI is set:', !!process.env.MONGODB_URI);
-  console.log('🔐 JWT_SECRET is set:', !!process.env.JWT_SECRET);
+  console.log('Running in production mode. Environment variables should be set by platform.');
+  console.log('MONGODB_URI is set:', !!process.env.MONGODB_URI);
+  console.log('JWT_SECRET is set:', !!process.env.JWT_SECRET);
 }
 
 const app = express();
@@ -59,10 +59,10 @@ const connectDatabase = async () => {
   try {
     // Log the MongoDB URI being used (masking sensitive info)
     const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/interview_ai';
-    console.log('🔄 Attempting to connect to MongoDB...');
-    console.log('📍 MongoDB URI (masked):', mongoUri.replace(/\/\/(.*?):(.*?)@/, '//****:****@'));
-    console.log('🔧 Environment:', process.env.NODE_ENV || 'development');
-    console.log('🔍 MONGODB_URI from env:', !!process.env.MONGODB_URI);
+    console.log('Attempting to connect to MongoDB...');
+    console.log('MongoDB URI (masked):', mongoUri.replace(/\/\/(.*?):(.*?)@/, '//****:****@'));
+    console.log('Environment:', process.env.NODE_ENV || 'development');
+    console.log('MONGODB_URI from env:', !!process.env.MONGODB_URI);
     
     await mongoose.connect(mongoUri, {
       useNewUrlParser: true,
@@ -71,30 +71,30 @@ const connectDatabase = async () => {
       socketTimeoutMS: 45000, // 45 second timeout
     });
     
-    console.log('✅ Connected to MongoDB');
+    console.log('Connected to MongoDB');
     isDatabaseConnected = true;
     
     // Handle connection events
     mongoose.connection.on('error', (err) => {
-      console.error('❌ MongoDB connection error:', err);
+      console.error('MongoDB connection error:', err);
       isDatabaseConnected = false;
     });
     
     mongoose.connection.on('disconnected', () => {
-      console.log('⚠️ MongoDB disconnected');
+      console.log('MongoDB disconnected');
       isDatabaseConnected = false;
     });
     
     mongoose.connection.on('reconnected', () => {
-      console.log('✅ MongoDB reconnected');
+      console.log('MongoDB reconnected');
       isDatabaseConnected = true;
     });
     
   } catch (err) {
-    console.error('❌ MongoDB connection failed:', err.message);
-    console.error('📋 Error details:', err);
-    console.log('⚠️ Continuing without database connection for development...');
-    console.log('💡 To fix this, you can:');
+    console.error('MongoDB connection failed:', err.message);
+    console.error('Error details:', err);
+    console.log('Continuing without database connection for development...');
+    console.log('To fix this, you can:');
     console.log('   1. Install MongoDB locally: https://docs.mongodb.com/manual/installation/');
     console.log('   2. Or update your MONGODB_URI in .env file with a valid connection string');
     console.log('   3. Check that your MongoDB Atlas cluster is configured to accept connections');
@@ -185,10 +185,10 @@ app.use('*', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`📊 Database: ${isDatabaseConnected ? 'Connected' : 'Disconnected'}`);
-  console.log(`🔗 Health check: http://localhost:${PORT}/api/health`);
+  console.log(`Server running on port ${PORT}`);
+  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`Database: ${isDatabaseConnected ? 'Connected' : 'Disconnected'}`);
+  console.log(`Health check: http://localhost:${PORT}/api/health`);
 });
 
 module.exports = app;

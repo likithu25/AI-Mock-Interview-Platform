@@ -954,7 +954,7 @@ FORMAT YOUR RESPONSE AS JSON:
     return `
 You are an expert interview coach with deep expertise in personalized candidate assessment. Generate ${count} UNIQUE and HIGHLY PERSONALIZED interview questions.
 
-🎯 CRITICAL REQUIREMENT: Every question MUST be unique and specifically tailored to this candidate's profile. DO NOT use generic templates.
+CRITICAL REQUIREMENT: Every question MUST be unique and specifically tailored to this candidate's profile. DO NOT use generic templates.
 
 CANDIDATE PROFILE:
 - Name: ${userProfile.firstName} ${userProfile.lastName}
@@ -986,7 +986,7 @@ INTERVIEW REQUIREMENTS:
 - Generation Time: ${timestamp}
 ${previousQuestionsText}
 
-📋 QUESTION GENERATION INSTRUCTIONS:
+QUESTION GENERATION INSTRUCTIONS:
 
 1. **PERSONALIZATION**: 
    - Reference specific technologies, projects, or experiences from the resume
@@ -1040,21 +1040,21 @@ ${roleSpecificGuidance || '  - Create questions that align with the responsibili
    - Frame questions in the context of real-world challenges someone in this role would face
    - Reference specific responsibilities or tasks associated with ${targetJobRole}
 
-9. **🚨 CRITICAL: SUBJECT-SPECIFIC REQUIREMENTS**:
-   ⚠️ MANDATORY: ALL ${count} QUESTIONS MUST BE EXCLUSIVELY ABOUT '${subject.toUpperCase()}'
-   ⚠️ DO NOT include questions from other subjects or general topics
-   ⚠️ If subject is 'general', you may mix topics, otherwise STRICTLY focus on the specified subject
+9. **CRITICAL: SUBJECT-SPECIFIC REQUIREMENTS**:
+   MANDATORY: ALL ${count} QUESTIONS MUST BE EXCLUSIVELY ABOUT '${subject.toUpperCase()}'
+   DO NOT include questions from other subjects or general topics
+   If subject is 'general', you may mix topics, otherwise STRICTLY focus on the specified subject
    
    SUBJECT: '${subject}'
    
    ${this.getSubjectSpecificGuidance(subject, difficulty)}
    
    VALIDATION CHECKLIST:
-   ✓ Each question directly relates to ${subject}
-   ✓ No questions from unrelated topics
-   ✓ Technical terms and concepts are ${subject}-specific
-   ✓ Examples and scenarios are ${subject}-relevant
-   ✓ Expected keywords are ${subject}-focused
+   - Each question directly relates to ${subject}
+   - No questions from unrelated topics
+   - Technical terms and concepts are ${subject}-specific
+   - Examples and scenarios are ${subject}-relevant
+   - Expected keywords are ${subject}-focused
 
 FORMAT YOUR RESPONSE AS JSON:
 {
@@ -1071,7 +1071,7 @@ FORMAT YOUR RESPONSE AS JSON:
   ]
 }
 
-⚠️ IMPORTANT: 
+IMPORTANT: 
 - NO generic questions like "Tell me about yourself" or "What are your strengths?"
 - Each question should feel like it was crafted specifically for THIS candidate
 - Demonstrate that you've analyzed their resume and background
